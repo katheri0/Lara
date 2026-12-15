@@ -16,7 +16,6 @@
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
     </head>
-    <body class="font-sans antialiased">
-        <x-inertia::app />
+    <h1>Hellow world!</h1>
     </body>
 </html>
