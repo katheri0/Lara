@@ -6,6 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>about page </h1>
+    <nav>
+        <x-nav-link href="/"> home </x-nav-link>
+       <x-nav-link  href="/about"> about </x-nav-link>
+       <x-nav-link  href="/contact"> contact </x-nav-link>
+    </nav>
+    {{$slot}}
 </body>
 </html>
