@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Job extends Model{
     use HasFactory;
     protected  $table = 'job_listings';
-    protected $fillable = ['title', 'salary', 'company'];
-
+    // protected $fillable = ['employer_id','title', 'salary', 'company' ];
+    protected $guarded = [];
     public function employer()
     {
     return $this->belongsTo(Employer::class);

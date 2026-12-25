@@ -1,9 +1,11 @@
 <x-layout>
     <x-slot:heading>
-        <h1 class="text-3xl font-bold tracking-tight text-gray-100 sm:text-4xl">Contact page</h1>
     </x-slot:heading>
-    <h1>jobs page content </h1>
-  <div class="gap-4">
+    <div class="py-6 px-6 bg-gray-200 font-semibold sm:flex sm:justify-between">
+            <h1 class="text-3xl just  px-6" >Create a Job</h1>
+            <x-btn href="/jobs/create ">Create job</x-btn>
+    </div>
+  <div class="gap-4 px-4 py-8 ">
     @foreach ($jobs as $job)
         <a href="/jobs/{{$job['id']}}" class="block px-4 px-6 border border-gray-600 rounded-lg hover:bg-gray-200 hover:border-gray-500 transition-colors duration-300">
             <div class="font-bold text-blue-500">{{$job->employer->name}}</div>
@@ -18,5 +20,8 @@
         <strong> {{$job['title']}}</strong>, pays: {{$job['salary']}}
         </a>
     @endforeach
+    <div>
+        {{$jobs->links()}}
+    </div>
     </div>
 </x-layout>
