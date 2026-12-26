@@ -13,46 +13,34 @@
         </div>
 
         <!-- Job Title -->
-        <div class="mb-4">
-            <label for="title" class="mb-2 block text-sm font-medium text-gray-700">
-                Title
-            </label>
-            <input
-                type="text"
-                id="title"
-                name="title"
-                placeholder="Shift Leader"
-                required
-                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            >
-        </div>
+        <x-form-label>Title</x-form-label>
+        <x-form-input
+            id="title"
+            name="title"
+            placeholder="Shift Leader"
+            required
+        ></x-form-input>
 
         <!-- Salary -->
         <div class="mb-6">
-            <label for="salary" class="mb-2 block text-sm font-medium text-gray-700">
-                Salary
-            </label>
-            <input
-                type="number"
-                id="salary"
-                name="salary"
-                placeholder="50,000"
-                required
-                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            >
+            <x-form-label for="salary">Salary</x-form-label>
+            <x-form-input
+            id="salary"
+            name="salary"
+            placeholder="50,000"
+            type="number"
+            required
+            ></x-form-input>
         </div>
         <div class="mb-4">
-            <label for="title" class="mb-2 block text-sm font-medium text-gray-700">
-                company
-            </label>
-            <input
-                type="text"
-                id="company"
-                name="company"
-                placeholder="Shift Leaders"
-                required
-                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            >
+            <x-form-label for="company">Company</x-form-label>
+            <x-form-input
+            id="company"
+            name="company"
+            placeholder="Shift Leaders Inc."
+            required
+            ></x-form-input>
+
         </div>
         <!-- Actions -->
         <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
@@ -62,25 +50,9 @@
             >
                 Cancel
             </button>
-
-            <button
-                type="submit"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-            >
-                Save
-            </button>
+            <x-form-btn>Save</x-form-btn>
         </div>
-
-        <div  class="flex items-center justify-center text-red-900 font-bold">
-        @if($errors->any())
-        <ul>
-            @foreach($errors->all() as $error)
-            <li>{{$error}}</li>
-            @endforeach
-        </ul>
-
-        @endif
-        </div>
+        <x-form-error ></x-form-error>
     </form>
 
 </div>
