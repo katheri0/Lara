@@ -21,13 +21,13 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+// #[Fillable(['first_name', 'last_name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-
+    protected $fillable = ['first_name', 'last_name', 'email', 'password'];
     /**
      * Get the attributes that should be cast.
      *
@@ -36,6 +36,9 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'first_name' => 'string',
+            'last_name' => 'string',
+            'email' => 'string',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
