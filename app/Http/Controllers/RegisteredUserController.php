@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 class RegisteredUserController extends Controller
 {
     public function create()
@@ -22,6 +23,9 @@ class RegisteredUserController extends Controller
         ]);
         // create and save the user
         $user = User::create($attributes);
+        // fire the registered event, verifying the email address
+        event(new Registered($user));
+
         // sign the user in
         Auth::login($user);
         // redirect

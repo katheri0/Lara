@@ -11,10 +11,10 @@ Route::view('/contact', 'contact');
 Route::resource('jobs', JobController::class);
 
 Route::get('/register', [RegisteredUserController::class, 'create']);
-Route::post('/register', [RegisteredUserController::class, 'store']);
+Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1');
 
 Route::get('/login', [SessionController::class, 'create']);
-Route::post('/login', [SessionController::class, 'store']);
+Route::post('/login', [SessionController::class, 'store'])->middleware('throttle:5,1')  ;
 Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth');
 // Route::controller(JobController::class)->group( function(){
 // Route::get('/jobs', 'index');
