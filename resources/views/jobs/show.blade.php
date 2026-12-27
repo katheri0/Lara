@@ -8,10 +8,12 @@
         company : {{$job->company}}
      </p>
 
+     @can('edit',$job)
      <p class="mt-6">
         <x-btn href="/jobs/{{$job->id}}/edit">
             Edit
         </x-btn>
      </p>
+    @endcan
 </div>
 </x-layout>

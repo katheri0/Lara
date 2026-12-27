@@ -24,7 +24,7 @@ class RegisteredUserController extends Controller
         // create and save the user
         $user = User::create($attributes);
         // fire the registered event, verifying the email address
-        event(new Registered($user));
+        // ev ent(new Registered($user));
 
         // sign the user in
         Auth::login($user);

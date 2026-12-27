@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use App\Models\Job;
 class JobController extends Controller
@@ -11,7 +10,6 @@ class JobController extends Controller
         $jobs = Job::with('employer', 'tags')->latest()->simplePaginate(5);
 
         return view('jobs.index', ['jobs' => $jobs]);
-
     }
     public function create()
     {

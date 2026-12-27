@@ -3,7 +3,7 @@
         <h1>Create Job</h1>
     </x-slot:heading>
 
-    <div class="min-h-screen flex items-center justify-center bg-gray-50 p-6">
+    <div class="min-h-screen block items-center justify-center bg-gray-50 p-6">
         <form method="POST" action="/jobs"
             class="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             @csrf
@@ -18,7 +18,6 @@
             <x-form-input id="title" name="title" placeholder="Shift Leader" required></x-form-input>
 
             <!-- Salary -->
-
             <div class="mb-6">
                 <x-form-label for="salary">Salary</x-form-label>
                 <x-form-input id="salary" name="salary" placeholder="50,000" type="number" required></x-form-input>

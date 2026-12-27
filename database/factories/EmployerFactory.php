@@ -19,6 +19,7 @@ class EmployerFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'user_id' => \App\Models\User::factory(),
         ];
     }
 }
