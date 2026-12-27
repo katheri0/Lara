@@ -22,6 +22,12 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'mailtrap' => [
+        // 'api_key' => env('MAILTRAP_API_KEY'),
+        // 'to_address' => env('MAILTRAP_TO_ADDRESS'),
+        // 'category' => env('MAILTRAP_CATEGORY', 'Integration Test'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

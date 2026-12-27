@@ -5,11 +5,21 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionController;
+use App\Mail\Jobposted;
+use Illuminate\Support\Facades\Mail;
 
 // header
 Route::view('/', 'Home');
 Route::view('/about', 'about');
 Route::view('/contact', 'contact');
+
+Route::get('test', function()
+{
+    Mail::to('katheri1saleh@gamil.com')->send(
+    new Jobposted()
+    );
+    return 'done';
+});
 
 // Job Routes
 Route::controller(JobController::class)->group( function(){
