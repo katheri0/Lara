@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-
+use App\Models\Job;
 class Jobposted extends Mailable
 {
     use Queueable, SerializesModels;
@@ -17,7 +17,7 @@ class Jobposted extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct(public Job $job)
     {
         //
     }
@@ -52,4 +52,3 @@ class Jobposted extends Mailable
         return [];
     }
 }
-

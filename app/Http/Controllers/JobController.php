@@ -1,8 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Models\Employer;
 use Illuminate\Http\Request;
 use App\Models\Job;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Jobposted;
 class JobController extends Controller
 {
     public function index()
@@ -23,13 +27,16 @@ class JobController extends Controller
             'company' => ['required'],
         ]);
 
-        Job::create([
+        $job = Job::create([
             'employer_id' => 1,
             'title' => $request->input('title'),
             'salary' => $request->input('salary'),
             'company' => $request->input('company'),
         ]);
 
+        Mail::to($job->employer->user)->send(
+            new Jobposted($job)
+            );
         return redirect('/jobs');
     }
     public function show(Job $job)

@@ -13,13 +13,7 @@ Route::view('/', 'Home');
 Route::view('/about', 'about');
 Route::view('/contact', 'contact');
 
-Route::get('test', function()
-{
-    Mail::to('katheri1saleh@gamil.com')->send(
-    new Jobposted()
-    );
-    return 'done';
-});
+
 
 // Job Routes
 Route::controller(JobController::class)->group( function(){

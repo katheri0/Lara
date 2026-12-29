@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    @vite(['resources/css/app.css'])
+    {{-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> --}}
 </head>
 
 <body>
@@ -36,7 +37,9 @@
                         @csrf
                         <x-form-btn type="submit"
                             class="rounded-lg px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100">Logout</x-form-btn>
-                    @endauth
+                    </form>
+                @endauth
+
             </div>
         </nav>
         <h1>{{ $heading }}</h1>
